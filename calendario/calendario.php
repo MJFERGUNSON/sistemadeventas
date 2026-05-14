@@ -240,6 +240,7 @@ include('../app/controllers/almacen/listado_de_productos.php');
 <style>
   #calendar {
     width: 100%;
+    cursor: pointer;
   }
 
   .input-error {
@@ -253,6 +254,11 @@ include('../app/controllers/almacen/listado_de_productos.php');
 
   .modal-sm {
     max-width: 350px;
+  }
+
+  .fc-event:hover {
+    cursor: pointer;
+    opacity: 0.8;
   }
 </style>
 

@@ -1,6 +1,5 @@
-
 <?php
-include ('../app/config.php');
+include('../app/config.php'); 
 include('../layout/sesion.php');
 
 include('../layout/parte1.php');
@@ -15,11 +14,14 @@ $cantidad = $_GET['cantidad'] ?? '';
 $descripcion = $_GET['descripcion'] ?? '';
 
 
-if(isset($_GET['success'])): ?>
-<script>
-    alert('Venta realizada correctamente');
-    window.history.replaceState(null, null, window.location.pathname);
-</script>
+date_default_timezone_set('America/Managua');
+$fechaHora = date('Y-m-d H:i:s');
+
+if (isset($_GET['success'])): ?>
+    <script>
+        alert('Venta realizada correctamente');
+        window.history.replaceState(null, null, window.location.pathname);
+    </script>
 <?php endif; ?>
 
 <!-- Content Wrapper. Contains page content -->
@@ -70,7 +72,7 @@ if(isset($_GET['success'])): ?>
                             </button>
                             <!-- modal para visualizar datos de los proveedor -->
                             <div class="modal fade" id="modal-buscar_producto">
-                                <div class="modal-dialog modal-lg">
+                                <div class="modal-dialog modal-lg modal-dialog-centered">
                                     <div class="modal-content">
                                         <div class="modal-header" style="background-color: #1d36b6;color: white">
                                             <h4 class="modal-title">Busqueda del producto</h4>
@@ -80,45 +82,15 @@ if(isset($_GET['success'])): ?>
                                         </div>
                                         <div class="modal-body">
                                             <div class="table table-responsive">
-                                                <table id="example1" class="table table-bordered table-striped table-sm">
+                                                <table id="example1" class="table table-bordered table-hover table-sm">
                                                     <thead>
                                                         <tr>
-                                                            <th>
-                                                                <center>Nro</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Selecionar</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Código</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Categoría</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Imagen</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Nombre</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Descripción</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Stock</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Precio compra</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Precio venta</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Fecha compra</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Usuario</center>
-                                                            </th>
+                                                            <th>#</th>
+                                                            <th>Img</th>
+                                                            <th>Producto</th>
+                                                            <th>Stock</th>
+                                                            <th>Precio</th>
+                                                            <th></th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -127,63 +99,47 @@ if(isset($_GET['success'])): ?>
                                                         foreach ($productos_datos as $productos_dato) {
                                                             $id_producto = $productos_dato['id_producto']; ?>
                                                             <tr>
-                                                                <td><?php echo $contador = $contador + 1; ?></td>
+                                                                <td><?php echo ++$contador; ?></td>
+
                                                                 <td>
-                                                                    <button class="btn btn-info" id="btn_selecionar<?php echo $id_producto; ?>">
-                                                                        Selecionar
-                                                                    </button>
-                                                                    <script>
-                                                                        $('#btn_selecionar<?php echo $id_producto; ?>').click(function() {
-
-
-                                                                            var id_producto = "<?php echo $productos_dato['id_producto']; ?>";
-                                                                            $('#id_producto').val(id_producto);
-                                                                            var producto = "<?php echo $productos_dato['nombre']; ?>";
-                                                                            $('#producto').val(producto);
-
-                                                                            var descripcion = "<?php echo $productos_dato['descripcion']; ?>";
-                                                                            $('#descripcion').val(descripcion);
-
-                                                                            var precio_venta = "<?php echo $productos_dato['precio_venta']; ?>";
-                                                                            $('#precio_venta').val(precio_venta);
-                                                                            $('#cantidad').focus();
-
-
-
-
-                                                                            //$('#modal-buscar_producto').modal('toggle');
-
-                                                                        });
-                                                                    </script>
+                                                                    <img src="<?php echo $URL . "/almacen/img_productos/" . $productos_dato['imagen']; ?>" width="40">
                                                                 </td>
-                                                                <td><?php echo $productos_dato['codigo']; ?></td>
-                                                                <td><?php echo $productos_dato['categoria']; ?></td>
-                                                                <td>
-                                                                    <img src="<?php echo $URL . "/almacen/img_productos/" . $productos_dato['imagen']; ?>" width="50px" alt="asdf">
-                                                                </td>
+
                                                                 <td><?php echo $productos_dato['nombre']; ?></td>
-                                                                <td><?php echo $productos_dato['descripcion']; ?></td>
+
                                                                 <td><?php echo $productos_dato['stock']; ?></td>
-                                                                <td><?php echo $productos_dato['precio_compra']; ?></td>
+
                                                                 <td><?php echo $productos_dato['precio_venta']; ?></td>
-                                                                <td><?php echo $productos_dato['fecha_ingreso']; ?></td>
-                                                                <td><?php echo $productos_dato['email']; ?></td>
+
+                                                                <td>
+                                                                    <?php if ($productos_dato['stock'] > 0): ?>
+                                                                        <button type="button" class="btn btn-success btn-sm btn-seleccionar"
+                                                                            data-id="<?= $productos_dato['id_producto']; ?>"
+                                                                            data-nombre="<?= $productos_dato['nombre']; ?>"
+                                                                            data-descripcion="<?= $productos_dato['descripcion']; ?>"
+                                                                            data-precio="<?= $productos_dato['precio_venta']; ?>"
+                                                                            data-stock="<?= $productos_dato['stock']; ?>">
+                                                                            ✔
+                                                                        </button>
+                                                                    <?php else: ?>
+                                                                        <button class="btn btn-secondary btn-sm" disabled>
+                                                                            Sin stock
+                                                                        </button>
+                                                                    <?php endif; ?>
+                                                                </td>
                                                             </tr>
-                                                        <?php
-                                                        }
-                                                        ?>
+                                                        <?php } ?>
                                                     </tbody>
-                                                    </tfoot>
                                                 </table>
                                                 <div class="row">
-                                                    <div class="col-md-3">
+                                                    <div class="col-md-4">
                                                         <div class="form-group">
                                                             <input type="text" id="id_producto" hidden>
                                                             <label for="">Producto</label>
                                                             <input type="text" id="producto" class="form-control" disabled>
                                                         </div>
                                                     </div>
-                                                    <div class="col-md-5">
+                                                    <div class="col-md-4">
                                                         <div class="form-group">
                                                             <label for="">Descripcion</label>
                                                             <input type="text" id="descripcion" class="form-control" disabled>
@@ -193,6 +149,7 @@ if(isset($_GET['success'])): ?>
                                                         <div class="form-group">
                                                             <label for="">Cantidad</label>
                                                             <input type="text" id="cantidad" class="form-control">
+                                                            <small id="error_cantidad" class="text-error"></small>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-2">
@@ -207,25 +164,59 @@ if(isset($_GET['success'])): ?>
                                                 <div id="respuesta_carrito"></div>
                                                 <script>
                                                     $('#btn_registrar_carrito').click(function() {
+
                                                         var nro_venta = '<?php echo $contador_de_ventas + 1; ?>';
                                                         var id_producto = $('#id_producto').val();
-                                                        var cantidad = $('#cantidad').val();
+                                                        var cantidad = parseInt($('#cantidad').val());
+
+                                                        // limpiar errores
+                                                        $('#cantidad').removeClass('input-error');
+                                                        $('#error_cantidad').text('');
+                                                        $('#error_producto').text('');
+
+                                                        var error = false;
 
                                                         if (id_producto == "") {
-
-                                                            alert("Llene los campos");
-                                                        } else if (cantidad == "") {
-                                                            alert("Llene la cantidad del producto");
-                                                        } else {
-                                                            var url = "../app/controllers/ventas/registrar_carrito.php";
-                                                            $.get(url, {
-                                                                nro_venta: nro_venta,
-                                                                id_producto: id_producto,
-                                                                cantidad: cantidad
-                                                            }, function(datos) {
-                                                                $('#respuesta_carrito').html(datos);
-                                                            });
+                                                            $('#error_producto').text('Seleccione un producto');
+                                                            error = true;
                                                         }
+
+                                                        if (cantidad == "" || cantidad <= 0) {
+                                                            $('#cantidad').addClass('input-error');
+                                                            $('#error_cantidad').text('Ingrese cantidad válida');
+                                                            error = true;
+                                                        }
+
+                                                        if (stock_actual === 0) {
+                                                            alert("Seleccione un producto primero");
+                                                            return;
+                                                        }
+
+                                                        if (cantidad > stock_actual) {
+                                                            alert("Stock disponible: " + stock_actual);
+                                                            $('#cantidad').addClass('input-error');
+                                                            return;
+                                                        }
+
+                                                        if (error) return;
+
+                                                        var url = "../app/controllers/ventas/registrar_carrito.php";
+
+                                                        $.get(url, {
+                                                            nro_venta: nro_venta,
+                                                            id_producto: id_producto,
+                                                            cantidad: cantidad
+                                                        }, function(datos) {
+                                                            console.log("RESPUESTA:", datos); //IMPORTANTE
+                                                            $('#respuesta_carrito').html(datos);
+                                                            $('#modal-buscar_producto').modal('hide');
+                                                            setTimeout(() => location.reload(), 300);
+                                                        });
+
+                                                    });
+                                                    $('#cantidad').on('input', function() {
+                                                        $(this).removeClass('input-error');
+                                                        $('#error_cantidad').text('');
                                                     });
                                                 </script>
                                                 <br><br>
@@ -241,17 +232,16 @@ if(isset($_GET['success'])): ?>
                             <!-- /.modal -->
                             <br> <br>
                             <div class="table-responsive">
-                                <table class="table table-bordered table-sm table-hover table-striped">
-                                    <thead>
+                                <table class="table table-hover table-striped">
+                                    <thead class="bg-dark text-white">
                                         <tr>
-                                            <th style="background-color: #e7e7e7; text-align: center">Nro</th>
-                                            <th style="background-color: #e7e7e7; text-align: center">Producto</th>
-                                            <th style="background-color: #e7e7e7; text-align: center">Descripcion</th>
-                                            <th style="background-color: #e7e7e7; text-align: center">Cantidad</th>
-                                            <th style="background-color: #e7e7e7; text-align: center">Precio Unitario</th>
-                                            <th style="background-color: #e7e7e7; text-align: center">Precio Subtotal</th>
-                                            <th style="background-color: #e7e7e7; text-align: center">Accion</th>
-
+                                            <th>#</th>
+                                            <th>Producto</th>
+                                            <th>Descripción</th>
+                                            <th class="text-center">Cant.</th>
+                                            <th class="text-center">Precio</th>
+                                            <th class="text-center">Subtotal</th>
+                                            <th class="text-center">Acción</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -306,26 +296,24 @@ if(isset($_GET['success'])): ?>
                                                     </center>
                                                 </td>
                                             </tr>
-                                        <?php
-
-                                        }
+                                        <?php } // cierre del foreach 
                                         ?>
 
-                                        <tr>
-                                            <th colspan="3" style="background-color: #e7e7e7; text-align: right;">Total</th>
-                                            <th>
-                                                <center><?php echo $cantidad_total; ?></center>
-                                            </th>
-                                            <th>
-                                                <center><?php echo $precio_unitario_total; ?></center>
-                                            </th>
-                                            <th style="background-color: #fff819;">
-                                                <center><?php echo $precio_total; ?></center>
-                                            </th>
+                                        <tr class="bg-warning font-weight-bold">
+                                            <td colspan="3" class="text-right">TOTAL</td>
+                                            <td class="text-center"><?php echo $cantidad_total; ?></td>
+                                            <td></td>
+                                            <td class="text-center"><?php echo number_format($precio_total, 2); ?></td>
+                                            <td></td>
+                                        </tr>
                                     </tbody>
                                 </table>
                                 <button class="btn btn-success" data-toggle="modal" data-target="#modal-pago">
                                     Finalizar Venta
+                                </button>
+
+                                <button onclick="generarPDF()" class="btn btn-danger">
+                                    📄 Generar PDF
                                 </button>
                             </div>
                         </div>
@@ -335,147 +323,157 @@ if(isset($_GET['success'])): ?>
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="card card-outline card-primary">
-                        <div class="card-header">
-                            <h3 class="card-title"><i class="fa fa-user-check"></i>Datos del Cliente</h3>
-                            <div class="card-tools">
-                                <button type="button" class="btn btn-tool" data-card-widget="collapse">
-                                    <i class="fas fa-minus"></i>
-                                </button>
+            <div class="form-group">
+                <label>Tipo de Venta</label>
+                <select id="tipo_venta" class="form-control">
+                    <option value="rapida">Venta Rápida (Sin cliente)</option>
+                    <option value="factura">Factura con datos del cliente</option>
+                </select>
+            </div>
+
+            <div id="bloque_cliente" style="display:none;">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card card-outline card-primary">
+                            <div class="card-header">
+                                <h3 class="card-title"><i class="fa fa-user-check"></i>Datos del Cliente</h3>
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                </div>
+
                             </div>
 
-                        </div>
+                            <div class="card-body">
 
-                        <div class="card-body">
+                                <b>Cliente</b>
+                                <button type="button" class="btn btn-primary" data-toggle="modal"
+                                    data-target="#modal-buscar_cliente">
+                                    <i class="fa fa-search"></i>
+                                    Buscar Cliente
+                                </button>
+                                <!-- modal para visualizar datos de los clientes -->
+                                <div class="modal fade" id="modal-buscar_cliente">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header" style="background-color: #1d36b6;color: white">
+                                                <h4 class="modal-title">Busqueda del cliente</h4>
+                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
 
-                            <b>Cliente</b>
-                            <button type="button" class="btn btn-primary" data-toggle="modal"
-                                data-target="#modal-buscar_cliente">
-                                <i class="fa fa-search"></i>
-                                Buscar Cliente
-                            </button>
-                            <!-- modal para visualizar datos de los clientes -->
-                            <div class="modal fade" id="modal-buscar_cliente">
-                                <div class="modal-dialog modal-lg">
-                                    <div class="modal-content">
-                                        <div class="modal-header" style="background-color: #1d36b6;color: white">
-                                            <h4 class="modal-title">Busqueda del cliente</h4>
-                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                                <span aria-hidden="true">&times;</span>
-                                            </button>
-                                        </div>
-                                        
-                                        <div class="modal-body">
-                                            <div class="table table-responsive">
-                                                <table id="example2" class="table table-bordered table-striped table-sm">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>
-                                                                <center>Nro</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Selecionar</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Nombre del Cliente</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Nit/CI</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Celular</center>
-                                                            </th>
-                                                            <th>
-                                                                <center>Email</center>
-                                                            </th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <?php
-                                                        $contador_de_clientes = 0;
-                                                        foreach ($clientes_datos as $clientes_dato) {
-                                                            $id_cliente = $clientes_dato['id_cliente'];
-                                                            $contador_de_clientes = $contador_de_clientes + 1; ?>
+                                            <div class="modal-body">
+                                                <div class="table table-responsive">
+                                                    <table id="example2" class="table table-bordered table-striped table-sm">
+                                                        <thead>
                                                             <tr>
-                                                                <td>
-                                                                    <center><?php echo $contador_de_clientes; ?></center>
-                                                                </td>
-                                                                <td>
-                                                                    <center> <button id="btn_pasar_cliente<?php echo $id_cliente; ?>" class="btn btn-info">Seleccionar</button></center>
-                                                                    <script>
-                                                                        $('#btn_pasar_cliente<?php echo $id_cliente; ?>').click(function() {
-                                                                            var id_cliente = '<?php echo $clientes_dato['id_cliente']; ?>';
-                                                                            $('#id_cliente_hidden').val(id_cliente);
-                                                                            var nombre_cliente = '<?php echo $clientes_dato['nombre_cliente']; ?>';
-                                                                            $('#nombre_cliente').val(nombre_cliente);
-                                                                            var nit_ci_cliente = '<?php echo $clientes_dato['nit_ci_cliente']; ?>';
-                                                                            $('#nit_ci_cliente').val(nit_ci_cliente);
-                                                                            var celular_cliente = '<?php echo $clientes_dato['celular_cliente']; ?>';
-                                                                            $('#celular_cliente').val(celular_cliente);
-                                                                            var email_cliente = '<?php echo $clientes_dato['email_cliente']; ?>';
-                                                                            $('#email_cliente').val(email_cliente);
-
-                                                                            $('#modal-buscar_cliente').modal('toggle');
-                                                                        });
-                                                                    </script>
-                                                                </td>
-                                                                <td><?php echo $clientes_dato['nombre_cliente']; ?></td>
-                                                                <td>
-                                                                    <center><?php echo $clientes_dato['nit_ci_cliente']; ?></center>
-                                                                </td>
-                                                                <td>
-                                                                    <center><?php echo $clientes_dato['celular_cliente']; ?></center>
-                                                                </td>
-                                                                <td>
-                                                                    <center><?php echo $clientes_dato['email_cliente']; ?></center>
-                                                                </td>
+                                                                <th>
+                                                                    <center>Nro</center>
+                                                                </th>
+                                                                <th>
+                                                                    <center>Selecionar</center>
+                                                                </th>
+                                                                <th>
+                                                                    <center>Nombre del Cliente</center>
+                                                                </th>
+                                                                <th>
+                                                                    <center>Nit/CI</center>
+                                                                </th>
+                                                                <th>
+                                                                    <center>Celular</center>
+                                                                </th>
+                                                                <th>
+                                                                    <center>Email</center>
+                                                                </th>
                                                             </tr>
-                                                        <?php
-                                                        }
-                                                        ?>
-                                                    </tbody>
+                                                        </thead>
+                                                        <tbody>
+                                                            <?php
+                                                            $contador_de_clientes = 0;
+                                                            foreach ($clientes_datos as $clientes_dato) {
+                                                                $id_cliente = $clientes_dato['id_cliente'];
+                                                                $contador_de_clientes = $contador_de_clientes + 1; ?>
+                                                                <tr>
+                                                                    <td>
+                                                                        <center><?php echo $contador_de_clientes; ?></center>
+                                                                    </td>
+                                                                    <td>
+                                                                        <center> <button id="btn_pasar_cliente<?php echo $id_cliente; ?>" class="btn btn-info">Seleccionar</button></center>
+                                                                        <script>
+                                                                            $('#btn_pasar_cliente<?php echo $id_cliente; ?>').click(function() {
+                                                                                var id_cliente = '<?php echo $clientes_dato['id_cliente']; ?>';
+                                                                                $('#id_cliente_hidden').val(id_cliente);
+                                                                                var nombre_cliente = '<?php echo $clientes_dato['nombre_cliente']; ?>';
+                                                                                $('#nombre_cliente').val(nombre_cliente);
+                                                                                var nit_ci_cliente = '<?php echo $clientes_dato['nit_ci_cliente']; ?>';
+                                                                                $('#nit_ci_cliente').val(nit_ci_cliente);
+                                                                                var celular_cliente = '<?php echo $clientes_dato['celular_cliente']; ?>';
+                                                                                $('#celular_cliente').val(celular_cliente);
+                                                                                var email_cliente = '<?php echo $clientes_dato['email_cliente']; ?>';
+                                                                                $('#email_cliente').val(email_cliente);
 
-                                                </table>
+                                                                                $('#modal-buscar_cliente').modal('toggle');
+                                                                            });
+                                                                        </script>
+                                                                    </td>
+                                                                    <td><?php echo $clientes_dato['nombre_cliente']; ?></td>
+                                                                    <td>
+                                                                        <center><?php echo $clientes_dato['nit_ci_cliente']; ?></center>
+                                                                    </td>
+                                                                    <td>
+                                                                        <center><?php echo $clientes_dato['celular_cliente']; ?></center>
+                                                                    </td>
+                                                                    <td>
+                                                                        <center><?php echo $clientes_dato['email_cliente']; ?></center>
+                                                                    </td>
+                                                                </tr>
+                                                            <?php
+                                                            }
+                                                            ?>
+                                                        </tbody>
+
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
+                                        <!-- /.modal-content -->
                                     </div>
-                                    <!-- /.modal-content -->
+                                    <!-- /.modal-dialog -->
                                 </div>
-                                <!-- /.modal-dialog -->
+                                <br>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="">Nombre del Cliente</label>
+                                            <input type="text" class="form-control" id="nombre_cliente" value="<?php echo $cliente; ?>">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="">Nit/Ci del Cliente</label>
+                                            <input type="text" class="form-control" id="nit_ci_cliente">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="">Celular</label>
+                                            <input type="text" class="form-control" id="celular_cliente">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="">Email</label>
+                                            <input type="text" class="form-control" id="email_cliente">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <br>
-                            <div class="row">
-                                <div class="col-md-3">
-                                    <div class="form-group">
-                                        <label for="">Nombre del Cliente</label>
-                                        <input type="text" class="form-control" id="nombre_cliente" value="<?php echo $cliente; ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="form-group">
-                                        <label for="">Nit/Ci del Cliente</label>
-                                        <input type="text" class="form-control" id="nit_ci_cliente">
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="form-group">
-                                        <label for="">Celular</label>
-                                        <input type="text" class="form-control" id="celular_cliente">
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="form-group">
-                                        <label for="">Email</label>
-                                        <input type="text" class="form-control" id="email_cliente">
-                                    </div>
-                                </div>
-                            </div>
+
                         </div>
 
                     </div>
-
                 </div>
             </div>
 
@@ -532,6 +530,10 @@ if(isset($_GET['success'])): ?>
                     <button class="btn btn-success">Guardar Venta</button>
                 </div>
                 <input type="hidden" name="id_cliente" id="id_cliente_hidden">
+                <input type="hidden" name="nombre_cliente" id="cliente_hidden_nombre">
+                <input type="hidden" name="nit_ci_cliente" id="cliente_hidden_nit">
+                <input type="hidden" name="celular_cliente" id="cliente_hidden_celular">
+                <input type="hidden" name="email_cliente" id="cliente_hidden_email">
             </form>
 
         </div>
@@ -541,32 +543,154 @@ if(isset($_GET['success'])): ?>
 <?php include('../layout/mensajes.php'); ?>
 <?php include('../layout/parte2.php'); ?>
 
+<style>
+    .input-error {
+        border: 1px solid red !important;
+    }
+
+    .text-error {
+        color: red;
+        font-size: 12px;
+    }
+
+    table td {
+        font-size: 14px;
+    }
+
+    table th {
+        font-size: 14px;
+    }
+
+    .bg-warning {
+        font-size: 16px;
+    }
+
+    .modal-dialog {
+        max-width: 900px;
+    }
+
+    .modal-body {
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .table-responsive {
+        overflow-x: auto !important;
+    }
+</style>
 
 <script>
+    //LLENAR PRODUCTOS AUTOMATICAMENTE
+    $(document).ready(function() {
 
-//LLENAR PRODUCTOS AUTOMATICAMENTE
-$(document).ready(function() {
+        var producto = "<?php echo $producto; ?>";
+        var cantidad = "<?php echo $cantidad; ?>";
+        var descripcion = "<?php echo $descripcion; ?>";
 
-  var producto = "<?php echo $producto; ?>";
-  var cantidad = "<?php echo $cantidad; ?>";
-  var descripcion = "<?php echo $descripcion; ?>";
+        if (producto !== "") {
+            $('#producto').val(producto);
+            $('#descripcion').val(descripcion);
+            $('#cantidad').val(cantidad);
+        }
 
-  if (producto !== "") {
-    $('#producto').val(producto);
-    $('#descripcion').val(descripcion);
-    $('#cantidad').val(cantidad);
-  }
-
-});
+    });
 
 
-$('#monto_recibido').on('input', function() {
-    var recibido = parseFloat($(this).val()) || 0;
-    var total = parseFloat($('#total_venta').val()) || 0;
-    var cambio = recibido - total;
+    $('#monto_recibido').on('input', function() {
+        var recibido = parseFloat($(this).val()) || 0;
+        var total = parseFloat($('#total_venta').val()) || 0;
+        var cambio = recibido - total;
 
-    $('#cambio').val(cambio.toFixed(2));
-});
+        $('#cambio').val(cambio.toFixed(2));
+    });
+</script>
+
+<script>
+    $('#form_venta').submit(function() {
+
+        $('#cliente_hidden_nombre').val($('#nombre_cliente').val());
+        $('#cliente_hidden_nit').val($('#nit_ci_cliente').val());
+        $('#cliente_hidden_celular').val($('#celular_cliente').val());
+        $('#cliente_hidden_email').val($('#email_cliente').val());
+
+    });
+</script>
+
+<script>
+    $('#tipo_venta').change(function() {
+
+        var tipo = $(this).val();
+
+        if (tipo === 'factura') {
+            $('#bloque_cliente').slideDown();
+        } else {
+            $('#bloque_cliente').slideUp();
+
+            // limpiar datos
+            $('#nombre_cliente').val('');
+            $('#nit_ci_cliente').val('');
+            $('#celular_cliente').val('');
+            $('#email_cliente').val('');
+            $('#id_cliente_hidden').val('');
+        }
+
+    });
+</script>
+
+<script>
+    let stock_actual = 0;
+
+    $('#example1 tbody').on('click', '.btn-seleccionar', function() {
+
+        var id = $(this).data('id');
+        var nombre = $(this).data('nombre');
+        var descripcion = $(this).data('descripcion');
+        var precio = $(this).data('precio');
+        stock_actual = $(this).data('stock');
+
+        $('#id_producto').val(id);
+        $('#producto').val(nombre);
+        $('#descripcion').val(descripcion);
+        $('#precio_venta').val(precio);
+        $('#cantidad').val(1);
+
+        // 🔥 HACER SCROLL DENTRO DEL MODAL
+        $('.modal-body').animate({
+            scrollTop: $('#cantidad').offset().top
+        }, 500);
+
+        // 🔥 ENFOCAR EL INPUT
+        setTimeout(function() {
+            $('#cantidad').focus().select();
+        }, 300);
+
+    });
+</script>
+
+<script>
+    function generarPDF() {
+
+        let total = <?php echo $precio_total; ?>;
+
+        if (total <= 0) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Atención',
+                text: 'Debe agregar productos primero',
+                confirmButtonColor: '#dc3545'
+            });
+            return;
+        }
+
+        let nombre = $('#nombre_cliente').val();
+        let nit = $('#nit_ci_cliente').val();
+        let celular = $('#celular_cliente').val();
+        let email = $('#email_cliente').val();
+
+        let url = `../ventas/factura_pdf.php?nro_venta=<?php echo $contador_de_ventas + 1; ?>&nombre=${nombre}&nit=${nit}&celular=${celular}&email=${email}`;
+
+        window.open(url, '_blank');
+    }
 </script>
 
 <script>
@@ -622,7 +746,7 @@ $('#monto_recibido').on('input', function() {
                     "previous": "Anterior"
                 }
             },
-            "responsive": true,
+            "responsive": false,
             "lengthChange": true,
             "autoWidth": false,
 
